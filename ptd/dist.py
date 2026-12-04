@@ -56,13 +56,16 @@ def set_seed(seed: int) -> int:
     return seed
 
 
-def set_cuda_backend() -> None:
-    """TF32 matmuls and convolutions, non-deterministic cuDNN autotuning (the setting the students were trained in)."""
+def set_cuda_backend(tf32: bool = True) -> None:
+    """The backend setting the students were trained in, with non-deterministic cuDNN autotuning.  MiniMax-H3
+    (``tf32=True``): TF32 matmuls and convolutions.  Wan2.1 (``tf32=False``): IEEE float32 matmuls and convolutions
+    and full-precision reductions in half-precision matmuls; the float32 parts of the Wan forward rely on it."""
     torch.backends.cudnn.deterministic = False
     torch.backends.cudnn.benchmark = True
-    torch.backends.cudnn.conv.fp32_precision = "tf32"
-    torch.backends.cuda.matmul.fp32_precision = "tf32"
-    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = True
+    precision = "tf32" if tf32 else "ieee"
+    torch.backends.cudnn.conv.fp32_precision = precision
+    torch.backends.cuda.matmul.fp32_precision = precision
+    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = tf32
 
 
 def log(msg: str) -> None:

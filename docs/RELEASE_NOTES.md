@@ -1,5 +1,14 @@
 # Release notes
 
+## v0.3.0 release candidate
+
+Wan2.1 text-to-video students in the standalone path.
+
+- Recipes `wan21_1p3b_4step_sde` and `wan21_14b_4step_sde`: four hops on the knots of the four-step MiniMax-H3 students, per-hop LoRA adapters (rank 128 on Wan2.1 1.3B, rank 512 on Wan2.1 14B) on the attention and feed-forward projections of every block and on the output projection, re-noised hop transitions, no guidance. They sample the checkpoints `ptd_wan21_1p3b_4step_sde` and `ptd_wan21_14b_4step_sde` of [epfl-vita/PTD-weights](https://huggingface.co/epfl-vita/PTD-weights).
+- `ptd.models.wan`: the Wan2.1 transformer of Diffusers with the adapters, computed in the precision layout the students were trained and evaluated in (bfloat16 weights and branches; float32 residual stream, norms, timestep embedding and output projection; IEEE float32 matrix products), the Wan text encoder and the Wan VAE. `ptd.sample` encodes the prompts itself for these recipes and draws the initial noise and the transition noise from one generator per clip.
+- The MiniMax-H3 recipes, their sampler and the ComfyUI path are unchanged. Checked with two further MiniMax-H3 checkpoints of the `h3_4step_sde` and `h3_6step_sde` recipes: the latents equal those of the research implementation bit for bit (evaluation-panel prompts, seeds 0–2).
+- Checked on H100 GPUs with the NGC PyTorch 25.11 container against the training code of the checkpoints, with its full checkpoints: for both students the text embedding and the mean velocity of all four hops are bit-identical on identical inputs, decoding the same latents gives the same video, and a clip whose noise coincides in the two implementations comes out as the same clip up to the MP4 encoding. One GPU and three GPUs give bit-identical latents; the 14B student peaked at 60 GiB on one GPU. Whole clips from identical noise tensors agree to 1 to 4 percent in the final latents, because float32 rounding in the hop transitions grows through the bfloat16 network. The Wan2.1 students are not part of the ComfyUI path.
+
 ## v0.2.0 release candidate
 
 Re-noised hop transitions, for the checkpoints that [epfl-vita/PTD-weights](https://huggingface.co/epfl-vita/PTD-weights) holds since its 2026-10 update.

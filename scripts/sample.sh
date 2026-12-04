@@ -2,13 +2,19 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 EPFL VITA Lab (PTD adaptations and supporting code). All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Sample a PTD student of MiniMax-H3 on NPROC GPUs (default 4); GPU r renders every prompt with seed r:
+# Sample a PTD student on NPROC GPUs (default 4); GPU r renders every prompt with seed r.  MiniMax-H3:
 #
 #   bash scripts/sample.sh --recipe h3_6step --ckpt weights/ptd_h3_6step --model models/MiniMax-H3 \
 #       --prompts prompts.json --cond-cache cond_cache --output samples/h3_6step
 #
 # Text prompts missing from the condition cache are encoded first (scripts/encode_prompts.py, one process per GPU);
 # image-conditioned requests must be encoded beforehand with scripts/encode_image_conditions.py.
+#
+# Wan2.1 (no condition cache; the prompts are encoded by the sampler):
+#
+#   NPROC=1 bash scripts/sample.sh --recipe wan21_1p3b_4step_sde --ckpt weights/ptd_wan21_1p3b_4step_sde \
+#       --model models/Wan2.1-T2V-1.3B-Diffusers --prompts prompts.txt --output samples/wan21_1p3b
+#
 # All arguments go to ptd/sample.py (python -m ptd.sample --help).
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"

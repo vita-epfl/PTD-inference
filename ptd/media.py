@@ -12,12 +12,15 @@ from typing import Optional
 import torch
 
 
-def save_mp4(path: str, video: torch.Tensor, fps: int, audio: Optional[torch.Tensor] = None, sample_rate: int = 32000) -> str:
-    """``video [3, T, H, W]`` in [-1, 1]; ``audio [2, samples]`` in [-1, 1]."""
+def save_mp4(path: str, video: torch.Tensor, fps: int, audio: Optional[torch.Tensor] = None, sample_rate: int = 32000,
+             round_levels: bool = False) -> str:
+    """``video [3, T, H, W]`` in [-1, 1]; ``audio [2, samples]`` in [-1, 1].  ``round_levels``: quantise the pixels to
+    the nearest 8-bit level (the Wan2.1 students) instead of truncating (the MiniMax-H3 students)."""
     import av
 
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    frames = video.permute(1, 2, 3, 0).float().mul(0.5).add(0.5).clamp(0, 1).mul(255).to(torch.uint8).cpu().numpy()
+    levels = video.permute(1, 2, 3, 0).float().mul(0.5).add(0.5).clamp(0, 1).mul(255)
+    frames = (levels.round() if round_levels else levels).to(torch.uint8).cpu().numpy()
     _, height, width, _ = frames.shape
     with av.open(path, mode="w") as container:
         v_stream = container.add_stream("libx264", rate=int(fps))

@@ -4,7 +4,7 @@
 """Loading PTD checkpoints (``torch.distributed.checkpoint`` directories, loadable at any world size).
 
 A released checkpoint holds the student's trained parameters (the per-hop LoRA adapters) and buffers; the frozen base
-weights come from the MiniMax-H3 release.  Training-only tensors stored in the checkpoint are not loaded.  ``load_model``
+weights come from the base model's release (MiniMax-H3 or Wan2.1).  Training-only tensors stored in the checkpoint are not loaded.  ``load_model``
 accepts a checkpoint directory itself (any directory with a ``.metadata`` file) or a directory holding it as ``model/``.
 """
 

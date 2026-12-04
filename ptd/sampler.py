@@ -29,6 +29,10 @@ def hop_grid(recipe, device) -> torch.Tensor:
 
 
 def input_shape(recipe):
+    if recipe.model == "wan21":
+        from ptd.models.wan import wan_input_shape
+
+        return wan_input_shape(recipe.frames)
     from ptd.models.h3 import h3_input_shape
 
     return h3_input_shape(recipe.frames)

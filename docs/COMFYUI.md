@@ -60,7 +60,7 @@ python scripts/convert_comfy_ptd.py \
 
 `--trust-dcp` acknowledges that PyTorch DCP metadata is pickle-based; convert only a checkpoint whose source you trust. Runtime loading uses the resulting safetensors file. The converter keeps the adapter factors separate from the base. Use the PTD loader rather than a generic LoRA loader, because the active expert changes at every hop.
 
-The recipe named at conversion is recorded in the adapter file and must be the one the checkpoint was trained with: the converter also accepts `h3_6step_sde` and the paper's `h3_4step` / `h3_6step` with their matching checkpoints. Six-step generation and the re-noised transitions are outside the full-model validation completed for this release.
+The recipe named at conversion is recorded in the adapter file and must be the one the checkpoint was trained with: the converter also accepts `h3_6step_sde` and the paper's `h3_4step` / `h3_6step` with their matching checkpoints. Six-step generation and the re-noised transitions are outside the full-model validation completed for this release. The Wan2.1 students are sampled with the [standalone path](INFERENCE.md#wan21-students) only.
 
 ## Workflow
 

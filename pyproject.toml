@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ptd-inference"
-version = "0.2.0"
-description = "Standalone and native ComfyUI PTD inference for MiniMax-H3"
+version = "0.3.0"
+description = "Standalone and native ComfyUI PTD inference for MiniMax-H3, standalone PTD inference for Wan2.1"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -19,7 +19,7 @@ Repository = "https://github.com/vita-epfl/PTD-inference"
 Documentation = "https://github.com/vita-epfl/PTD-inference/blob/release/comfyui-inference/README.md"
 
 [project.optional-dependencies]
-inference = ["diffusers==0.40.0", "transformers==5.15.0", "huggingface_hub", "av", "numpy", "pillow"]
+inference = ["diffusers==0.40.0", "transformers==5.15.0", "huggingface_hub", "av", "numpy", "pillow", "ftfy"]
 test = ["pytest"]
 
 [tool.setuptools.packages.find]

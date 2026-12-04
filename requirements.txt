@@ -5,4 +5,5 @@ huggingface_hub
 av
 numpy
 pillow
+ftfy
 pytest
