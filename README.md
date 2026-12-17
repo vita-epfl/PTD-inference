@@ -1,6 +1,6 @@
 # PTD Inference
 
-Inference code for **Parametric Trajectory Distillation for Few-Step Video Generation (PTD)**, with standalone and native ComfyUI support for MiniMax-H3 and standalone support for Wan2.1.
+Inference code for the ICLR 2027 paper **Parametric Trajectory Distillation for Few-Step Video Generation (PTD)**, with standalone and native ComfyUI support for MiniMax-H3 and standalone support for Wan2.1.
 
 [Project page](https://alan-lanfeng.github.io/PTD/) · [Paper (arXiv)](https://arxiv.org/abs/2610.11498) · [Model weights](https://huggingface.co/epfl-vita/PTD-weights)
 
@@ -26,11 +26,11 @@ Model files are distributed separately. Both paths use the original MiniMax-H3 b
 If you use PTD in your research, please cite:
 
 ```bibtex
-@article{feng2026ptd,
-  title   = {Parametric Trajectory Distillation for Few-Step Video Generation},
-  author  = {Feng, Lan and Karkus, Peter and Igl, Maximilian and Berner, Julius and Chen, Yuxiao and Tan, Shuhan and Alahi, Alexandre and Ivanovic, Boris and Pavone, Marco},
-  journal = {arXiv preprint arXiv:2610.11498},
-  year    = {2026}
+@inproceedings{feng2026ptd,
+  title     = {Parametric Trajectory Distillation for Few-Step Video Generation},
+  author    = {Feng, Lan and Karkus, Peter and Igl, Maximilian and Berner, Julius and Chen, Yuxiao and Tan, Shuhan and Alahi, Alexandre and Ivanovic, Boris and Pavone, Marco},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }
 ```
 
